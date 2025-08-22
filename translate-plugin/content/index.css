@@ -1,0 +1,45 @@
+/* 弹窗的外层容器 */
+#translation-popup {
+  position: absolute;
+  z-index: 9999;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  min-width: 100px; /* 给一个最小宽度，防止加载时太窄 */
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  display: flex; /* 使用 flex 布局方便居中 */
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#translation-popup.show {
+  opacity: 1; /* 动画渐入 */
+}
+
+/* 加载图标的样式 */
+.loader {
+  border: 4px solid #f3f3f3; /* 浅灰色背景环 */
+  border-top: 4px solid #3498db; /* 蓝色活动环 */
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  margin-right: 10px; /* 让图标和文字有点距离 */
+}
+
+/* 定义旋转动画 */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
